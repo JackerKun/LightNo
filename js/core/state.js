@@ -39,6 +39,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   fps: 10,
   smoothing: 0.35,
   // 显示
+  theme: 'light',
   showHistogram: true,
   showZebra: true,
   showExposureZones: false,
@@ -84,6 +85,7 @@ function sanitize(input) {
     fps: clampNum(s.fps, 4, 20, 10),
     smoothing: clampNum(s.smoothing, 0.05, 1, 0.35),
     quality: clampNum(s.quality, 0.5, 0.95, 0.82),
+    theme: s.theme === 'dark' ? 'dark' : 'light',
     showHistogram: !!s.showHistogram,
     showZebra: !!s.showZebra,
     showExposureZones: !!s.showExposureZones,

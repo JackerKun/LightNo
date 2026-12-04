@@ -430,7 +430,7 @@ function mountDemoLayer() {
   canvas.classList.add('stage__video');
   canvas.setAttribute('aria-hidden', 'true');
   if (!canvas.isConnected) {
-    dom.stage.insertBefore(canvas, dom.zebra);
+    dom.stage.insertBefore(canvas, dom.exposureZones);
   }
   canvas.hidden = false;
   dom.video.hidden = true;

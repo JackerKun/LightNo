@@ -3,6 +3,7 @@ import UIKit
 import WebKit
 
 final class MeterViewController: UIViewController, WKNavigationDelegate, WKDownloadDelegate {
+    private static let darkThemeKey = "lightno.darkTheme"
     private lazy var camera = CameraSession { [weak self] event in
         DispatchQueue.main.async { self?.publish(event) }
     }
@@ -12,6 +13,12 @@ final class MeterViewController: UIViewController, WKNavigationDelegate, WKDownl
     private let assets = WebAssets()
     private var exports: [WKDownload: URL] = [:]
     private var observers: [NSObjectProtocol] = []
+    private var isDarkTheme = UserDefaults.standard.bool(forKey: MeterViewController.darkThemeKey)
+
+    private var themeBackground: UIColor {
+        if isDarkTheme { return UIColor(red: 5.0 / 255, green: 6.0 / 255, blue: 10.0 / 255, alpha: 1) }
+        return UIColor(red: 248.0 / 255, green: 250.0 / 255, blue: 252.0 / 255, alpha: 1)
+    }
     private lazy var loadErrorView: UIStackView = {
         let message = UILabel()
         message.text = "测光界面加载失败"
@@ -36,12 +43,12 @@ final class MeterViewController: UIViewController, WKNavigationDelegate, WKDownl
         return panel
     }()
 
-    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+    override var preferredStatusBarStyle: UIStatusBarStyle { isDarkTheme ? .lightContent : .darkContent }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(red: 0.02, green: 0.025, blue: 0.04, alpha: 1)
-        overrideUserInterfaceStyle = .dark
+        overrideUserInterfaceStyle = isDarkTheme ? .dark : .light
+        view.backgroundColor = themeBackground
         let config = WKWebViewConfiguration()
         config.setURLSchemeHandler(assets, forURLScheme: WebAssets.scheme)
         config.userContentController.add(CameraMessages(self), name: "lightno")
@@ -56,6 +63,7 @@ final class MeterViewController: UIViewController, WKNavigationDelegate, WKDownl
         webView.navigationDelegate = self
         webView.isOpaque = false
         webView.backgroundColor = view.backgroundColor
+        webView.underPageBackgroundColor = themeBackground
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(webView)
@@ -105,7 +113,7 @@ final class MeterViewController: UIViewController, WKNavigationDelegate, WKDownl
             decisionHandler(.allow)
         } else {
             decisionHandler(.cancel)
-            if action.navigationType == .linkActivated, url.scheme == "https" {
+            if action.navigationType == .linkActivated, url.scheme == "https" || url.scheme == "mailto" {
                 UIApplication.shared.open(url)
             }
         }
@@ -186,6 +194,18 @@ final class MeterViewController: UIViewController, WKNavigationDelegate, WKDownl
         loadErrorView.isHidden = false
     }
 
+    private func setTheme(dark: Bool) {
+        guard isDarkTheme != dark else { return }
+        isDarkTheme = dark
+        UserDefaults.standard.set(dark, forKey: Self.darkThemeKey)
+        overrideUserInterfaceStyle = dark ? .dark : .light
+        view.backgroundColor = themeBackground
+        webView.backgroundColor = themeBackground
+        webView.underPageBackgroundColor = themeBackground
+        loadErrorView.backgroundColor = themeBackground
+        setNeedsStatusBarAppearanceUpdate()
+    }
+
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         if let stream { camera.stop(stream) }
         stream = nil
@@ -202,6 +222,10 @@ final class MeterViewController: UIViewController, WKNavigationDelegate, WKDownl
 
         if type == "keepAwake", let enabled = body["enabled"] as? Bool {
             UIApplication.shared.isIdleTimerDisabled = enabled
+            return
+        }
+        if type == "theme", let theme = body["theme"] as? String, theme == "light" || theme == "dark" {
+            setTheme(dark: theme == "dark")
             return
         }
 

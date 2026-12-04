@@ -1,27 +1,42 @@
 /* ============================================================
    LIGHTNO · 设计令牌 / 基础样式
-   深空背景 + 青色霓虹 + 玻璃拟态，等宽数字体现仪器感
+   日间白色面板与夜间黑色面板，共用测光仪表样式
    ============================================================ */
 
 :root {
-  --bg: #05060a;
-  --bg-soft: #080b12;
-  --panel: rgba(14, 19, 30, 0.72);
-  --panel-strong: rgba(11, 15, 24, 0.92);
-  --panel-solid: #0a0e16;
-  --line: rgba(130, 162, 220, 0.14);
-  --line-strong: rgba(140, 178, 255, 0.3);
-  --text: #e9f0ff;
-  --text-2: #b3c0da;
-  --muted: #7b879f;
-  --cyan: #37f2ff;
-  --cyan-soft: rgba(55, 242, 255, 0.16);
-  --violet: #8b5cff;
-  --violet-soft: rgba(139, 92, 255, 0.16);
-  --lime: #b6ff5c;
-  --amber: #ffc75c;
-  --red: #ff5c7a;
-  --green: #4fe39a;
+  color-scheme: light;
+  --bg: #f8fafc;
+  --bg-soft: #eef3f7;
+  --panel: rgba(255, 255, 255, 0.86);
+  --panel-strong: rgba(255, 255, 255, 0.96);
+  --panel-solid: #fff;
+  --control: #edf2f6;
+  --line: #d7e0ea;
+  --line-strong: #a5b5c8;
+  --text: #172637;
+  --text-2: #374c63;
+  --muted: #51647c;
+  --cyan: #006774;
+  --cyan-rgb: 0, 103, 116;
+  --violet: #6240ab;
+  --violet-rgb: 98, 64, 171;
+  --lime: #3f6520;
+  --amber: #895300;
+  --amber-rgb: 137, 83, 0;
+  --red: #a92542;
+  --red-rgb: 169, 37, 66;
+  --green: #146749;
+  --green-rgb: 20, 103, 73;
+  --cyan-soft: rgba(var(--cyan-rgb), 0.12);
+  --violet-soft: rgba(var(--violet-rgb), 0.12);
+  --on-accent: #fff;
+  --on-danger: #722033;
+  --primary-fill: linear-gradient(135deg, #005962, #006f7e);
+  --ev-fill: linear-gradient(135deg, #143644 8%, #006a78 54%, #5e3ca4 108%);
+  --ev-held-fill: linear-gradient(135deg, #563502 8%, #885000 55%, #923b17 110%);
+  --backdrop: rgba(20, 39, 58, 0.42);
+  --background-glow: radial-gradient(900px 620px at 50% -12%, #e8f6f7, transparent 62%);
+  --grid-line: rgba(43, 94, 120, 0.08);
 
   --font: "SF Pro Display", "Segoe UI", system-ui, -apple-system, "PingFang SC",
     "Microsoft YaHei", "Noto Sans SC", sans-serif;
@@ -32,14 +47,65 @@
   --radius: 16px;
   --radius-sm: 11px;
 
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
-  --shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
-  --glow-cyan: 0 0 28px rgba(55, 242, 255, 0.22);
+  --shadow-lg: 0 24px 60px rgba(30, 51, 73, 0.19);
+  --shadow: 0 10px 28px rgba(30, 51, 73, 0.1);
+  --glow-cyan: 0 0 28px rgba(var(--cyan-rgb), 0.16);
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --tabbar-h: 64px;
   --topbar-h: 56px;
+}
+
+:root[data-theme="dark"],
+.stage,
+.photo-stage {
+  color-scheme: dark;
+  --bg: #05060a;
+  --bg-soft: #080b12;
+  --panel: rgba(14, 19, 30, 0.72);
+  --panel-strong: rgba(11, 15, 24, 0.92);
+  --panel-solid: #0a0e16;
+  --control: rgba(6, 10, 17, 0.65);
+  --line: rgba(130, 162, 220, 0.14);
+  --line-strong: rgba(140, 178, 255, 0.3);
+  --text: #e9f0ff;
+  --text-2: #b3c0da;
+  --muted: #8f9bb3;
+  --cyan: #37f2ff;
+  --cyan-rgb: 55, 242, 255;
+  --violet: #a487ff;
+  --violet-rgb: 139, 92, 255;
+  --lime: #b6ff5c;
+  --amber: #ffc75c;
+  --amber-rgb: 255, 199, 92;
+  --red: #ff6d88;
+  --red-rgb: 255, 92, 122;
+  --green: #4fe39a;
+  --green-rgb: 79, 227, 154;
+  --on-accent: #041219;
+  --on-danger: #ffd7de;
+  --primary-fill: linear-gradient(135deg, #37f2ff 0%, #8ef4ff 60%, #a98bff 120%);
+  --ev-fill: linear-gradient(135deg, #f0fdff 8%, #37f2ff 54%, #9a78ff 108%);
+  --ev-held-fill: linear-gradient(135deg, #fff6e2 8%, #ffc75c 55%, #ff9d5c 110%);
+}
+
+:root[data-theme="dark"] {
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+  --backdrop: rgba(2, 4, 9, 0.66);
+  --background-glow:
+    radial-gradient(900px 620px at 50% -12%, rgba(55, 242, 255, 0.12), transparent 62%),
+    radial-gradient(760px 560px at 112% 8%, rgba(139, 92, 255, 0.14), transparent 58%),
+    radial-gradient(680px 620px at -16% 84%, rgba(55, 242, 255, 0.07), transparent 62%);
+  --grid-line: rgba(120, 160, 255, 0.05);
+}
+
+.stage,
+.photo-stage {
+  --cyan-soft: rgba(var(--cyan-rgb), 0.16);
+  --violet-soft: rgba(var(--violet-rgb), 0.16);
+  color: var(--text);
 }
 
 *,
@@ -80,11 +146,7 @@ body::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(900px 620px at 50% -12%, rgba(55, 242, 255, 0.12), transparent 62%),
-    radial-gradient(760px 560px at 112% 8%, rgba(139, 92, 255, 0.14), transparent 58%),
-    radial-gradient(680px 620px at -16% 84%, rgba(55, 242, 255, 0.07), transparent 62%),
-    linear-gradient(180deg, #05060a 0%, #05070c 55%, #04050a 100%);
+  background: var(--background-glow);
 }
 
 body::after {
@@ -94,8 +156,8 @@ body::after {
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(120, 160, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 160, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 46px 46px;
   -webkit-mask-image: radial-gradient(circle at 50% 18%, #000 0%, transparent 74%);
   mask-image: radial-gradient(circle at 50% 18%, #000 0%, transparent 74%);
@@ -141,12 +203,12 @@ svg {
 }
 
 ::selection {
-  background: rgba(55, 242, 255, 0.28);
-  color: #fff;
+  background: rgba(var(--cyan-rgb), 0.23);
+  color: var(--text);
 }
 
 :focus-visible {
-  outline: 2px solid rgba(55, 242, 255, 0.7);
+  outline: 2px solid var(--cyan);
   outline-offset: 2px;
 }
 
@@ -158,11 +220,11 @@ svg {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(130, 162, 220, 0.22);
+  background: var(--line-strong);
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(130, 162, 220, 0.38);
+  background: var(--muted);
 }
 
 .mono {

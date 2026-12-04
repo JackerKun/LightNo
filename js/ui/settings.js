@@ -36,7 +36,9 @@ function setSwitch(id, on) {
 
 function setSeg(selector, value) {
   $$(selector + ' button').forEach((btn) => {
-    btn.classList.toggle('is-active', String(btn.dataset.value) === String(value));
+    const active = String(btn.dataset.value) === String(value);
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 }
 
@@ -124,6 +126,7 @@ function sync() {
   setSeg('#segFps', s.fps);
   setSeg('#segQuality', s.quality);
   setSeg('#segEngine', s.engine);
+  setSeg('#segTheme', s.theme);
 
   setText(
     $('#qualityNote'),
@@ -159,6 +162,14 @@ export function createSettings({
   wireSwitch('#swGrid', 'showGrid');
   wireSwitch('#swWake', 'keepAwake');
   wireSwitch('#swGeotag', 'geotag');
+
+  $$('#segTheme button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.value === getSettings().theme) return;
+      updateSettings({ theme: btn.dataset.value });
+      hapticTap();
+    });
+  });
 
   $$('#segFps button').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -229,6 +240,18 @@ export function createSettings({
   if (installBtn) {
     installBtn.addEventListener('click', () => {
       if (onInstallCb) onInstallCb();
+    });
+  }
+
+  const privacyBtn = $('#btnPrivacy');
+  if (privacyBtn && hasNativeCamera) {
+    privacyBtn.hidden = false;
+    privacyBtn.addEventListener('click', () => {
+      const page = document.createElement('iframe');
+      page.className = 'privacy-frame';
+      page.title = 'LightNo 隐私政策与支持';
+      page.src = './privacy.html';
+      openSheet({ title: '隐私政策与支持', content: page });
     });
   }
 

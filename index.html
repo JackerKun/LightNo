@@ -6,21 +6,31 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
     />
-    <meta name="theme-color" content="#05060a" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
       content="LIGHTNO 移动测光表 — 点测光、区域框选、平均测光、高光/暗部优先、ND 补偿、带参数照片的测光日志，离线可用。"
     />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="LIGHTNO" />
     <title>LIGHTNO · 移动测光表</title>
 
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./assets/icons/icon-180.png" />
+    <script>
+      try {
+        if (JSON.parse(localStorage.getItem('lightno.settings.v1'))?.theme === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#05060a';
+        }
+      } catch {
+        // A missing or unreadable preference uses the default light palette.
+      }
+    </script>
     <link rel="stylesheet" href="./css/theme.css" />
     <link rel="stylesheet" href="./css/layout.css" />
     <link rel="stylesheet" href="./css/components.css" />
@@ -325,7 +335,18 @@
           <div class="view-head">
             <div>
               <h2>设置</h2>
-              <p class="view-head__sub">测光引擎 · 显示 · 记录</p>
+              <p class="view-head__sub">外观 · 测光 · 记录</p>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3 class="group__title">外观</h3>
+            <div class="setrow">
+              <div class="setrow__label"><b id="themeLabel">主题</b></div>
+              <div class="seg" id="segTheme" role="group" aria-labelledby="themeLabel">
+                <button type="button" data-value="light" aria-pressed="true" class="is-active">白色</button>
+                <button type="button" data-value="dark" aria-pressed="false">黑色</button>
+              </div>
             </div>
           </div>
 
@@ -437,7 +458,7 @@
 
             <div class="setrow">
               <div class="setrow__label"><b>版本</b><span id="versionPlatform">LIGHTNO PWA</span></div>
-              <span class="setrow__value">1.0.0</span>
+              <span class="setrow__value">1.0.1</span>
             </div>
 
             <button class="setrow setrow--btn" id="btnAlgorithm" data-web-only type="button">
@@ -448,6 +469,11 @@
             <button class="setrow setrow--btn" id="btnInstall" data-web-only type="button">
               <span class="setrow__label"><b>安装到桌面</b><span id="installNote">离线可用，像 App 一样启动</span></span>
               <span class="setrow__chev">›</span>
+            </button>
+
+            <button class="setrow setrow--btn" id="btnPrivacy" type="button" hidden>
+              <span class="setrow__label"><b>隐私政策与支持</b></span>
+              <span class="setrow__chev" aria-hidden="true">›</span>
             </button>
 
             <button class="setrow setrow--btn setrow--danger" id="btnReset" type="button">

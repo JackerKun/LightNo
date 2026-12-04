@@ -4,7 +4,7 @@
  *
  * 修改任何前端文件后，请把 VERSION 加一，确保用户拿到新版本。
  */
-const VERSION = 'lightno-v1.1.6';
+const VERSION = 'lightno-v1.1.8';
 
 const PRECACHE = [
   './',

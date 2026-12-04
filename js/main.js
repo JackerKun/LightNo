@@ -2,8 +2,8 @@
  * LIGHTNO · 入口
  */
 import { $, $$ } from './ui/dom.js';
-import { getSettings, updateSettings, getRuntime, setRuntime } from './core/state.js';
-import { hasNativeCamera } from './core/nativeCamera.js';
+import { getSettings, updateSettings, getRuntime, setRuntime, subscribe } from './core/state.js';
+import { hasNativeCamera, setNativeTheme } from './core/nativeCamera.js';
 import { createMeter } from './ui/meter.js';
 import { createPhotoMeter } from './ui/photoMeter.js';
 import { createHistory } from './ui/history.js';
@@ -21,6 +21,13 @@ let meter = null;
 let history = null;
 let settingsView = null;
 let hintShown = false;
+
+function applyTheme(theme) {
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  if (hasNativeCamera) setNativeTheme(theme);
+}
 
 function setBadge(count) {
   const badge = $('#logBadge');
@@ -133,6 +140,12 @@ function scheduleCalibrationHint() {
 }
 
 function boot() {
+  applyTheme(getSettings().theme);
+  subscribe((event) => {
+    if (event.type !== 'settings' || !('theme' in event.patch)) return;
+    const { theme } = getSettings();
+    if (document.documentElement.dataset.theme !== theme) applyTheme(theme);
+  });
   document.body.classList.toggle('native-host', hasNativeCamera);
   if (hasNativeCamera) $('#versionPlatform').textContent = 'LIGHTNO · 原生相机';
   meter = createMeter({

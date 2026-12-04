@@ -7,6 +7,10 @@ let nextSession = 0;
 
 export const hasNativeCamera = host?.version === 1 && typeof host.send === 'function';
 
+export function setNativeTheme(theme) {
+  host.send({ type: 'theme', theme });
+}
+
 export function setNativeKeepAwake(enabled) {
   host.send({ type: 'keepAwake', enabled });
 }
